@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "580151021177",
+    "project_id": "questfirebase-f71c4",
+    "storage_bucket": "questfirebase-f71c4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:580151021177:android:21e6b0b29ac99539d7cea8",
+        "android_client_info": {
+          "package_name": "com.example.praktikum14"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAohWRKFe63d_hbO2B7npkDm4tIvfteHBo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
