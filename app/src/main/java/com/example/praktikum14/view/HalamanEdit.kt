@@ -6,11 +6,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.praktikum14.R
 import com.example.praktikum14.view.route.DestinasiEdit
 import com.example.praktikum14.viewmodel.EditViewModel
 import com.example.praktikum14.viewmodel.PenyediaViewModel
@@ -25,6 +29,8 @@ fun EditSiswaScreen(
     viewModel: EditViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val coroutineScope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val pesanGagal = stringResource(R.string.gagal_update)
     Scaffold(
         topBar = {
             SiswaTopAppBar(
@@ -33,6 +39,7 @@ fun EditSiswaScreen(
                 navigateUp = onNavigateUp
             )
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         modifier = modifier
     ) { innerPadding ->
         EntrySiswaBody(
@@ -40,8 +47,11 @@ fun EditSiswaScreen(
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
-                    viewModel.editSatuSiswa()
-                    navigateBack()
+                    if (viewModel.editSatuSiswa()) {
+                        navigateBack()
+                    } else {
+                        snackbarHostState.showSnackbar(pesanGagal)
+                    }
                 }
             },
             modifier = Modifier

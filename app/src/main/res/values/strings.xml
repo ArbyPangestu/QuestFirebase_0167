@@ -23,4 +23,5 @@
     <string name="telpon1">Telpon :</string>
     <string name="update">Update Siswa</string>
     <string name="gagal_simpan">Data gagal disimpan</string>
+    <string name="gagal_update">Data gagal diubah</string>
 </resources>
