@@ -9,8 +9,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -31,6 +34,7 @@ fun EditSiswaScreen(
     val coroutineScope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val pesanGagal = stringResource(R.string.gagal_update)
+    var isSaving by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             SiswaTopAppBar(
@@ -45,11 +49,14 @@ fun EditSiswaScreen(
         EntrySiswaBody(
             uiStateSiswa = viewModel.uiStateSiswa,
             onSiswaValueChange = viewModel::updateUiState,
+            isSaving = isSaving,
             onSaveClick = {
+                isSaving = true
                 coroutineScope.launch {
                     if (viewModel.editSatuSiswa()) {
                         navigateBack()
                     } else {
+                        isSaving = false
                         snackbarHostState.showSnackbar(pesanGagal)
                     }
                 }
