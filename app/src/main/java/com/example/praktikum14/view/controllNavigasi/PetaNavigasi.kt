@@ -49,7 +49,7 @@ fun HostNavigasi(
         composable(
             route = DestinasiDetail.routeWithArgs,
             arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
-                type = NavType.LongType
+                type = NavType.StringType
             })
         ) {
             DetailSiswaScreen(
@@ -62,7 +62,7 @@ fun HostNavigasi(
         composable(
             route = DestinasiEdit.routeWithArgs,
             arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
-                type = NavType.LongType
+                type = NavType.StringType
             })
         ) {
             EditSiswaScreen(
