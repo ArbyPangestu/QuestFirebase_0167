@@ -26,9 +26,15 @@ class EntryViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel()
     }
 
     /* Fungsi untuk menyimpan data yang di-entry */
-    suspend fun addSiswa() {
-        if (validasiInput()) {
+    suspend fun addSiswa(): Boolean {
+        if (!validasiInput()) return false
+        return try {
             repositorySiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+            println("Sukses Simpan Data")
+            true
+        } catch (e: Exception) {
+            println("Gagal Simpan Data: ${e.message}")
+            false
         }
     }
 }
