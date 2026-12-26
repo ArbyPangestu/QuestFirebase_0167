@@ -46,7 +46,14 @@ class DetailViewModel(
         }
     }
 
-    suspend fun hapusSatuSiswa() {
-        repositorySiswa.hapusSatuSiswa(idSiswa)
+    suspend fun hapusSatuSiswa(): Boolean {
+        return try {
+            repositorySiswa.hapusSatuSiswa(idSiswa)
+            println("Sukses Hapus Data: $idSiswa")
+            true
+        } catch (e: Exception) {
+            println("Gagal Hapus Data: ${e.message}")
+            false
+        }
     }
 }
