@@ -162,17 +162,17 @@ fun DetailDataSiswa(
         ) {
             BarisDetailData(
                 labelResID = R.string.nama,
-                isiData = siswa.nama,
+                itemDetail = siswa.nama,
                 modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
             )
             BarisDetailData(
                 labelResID = R.string.alamat,
-                isiData = siswa.alamat,
+                itemDetail = siswa.alamat,
                 modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
             )
             BarisDetailData(
                 labelResID = R.string.telpon,
-                isiData = siswa.telpon,
+                itemDetail = siswa.telpon,
                 modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
             )
         }
@@ -182,13 +182,13 @@ fun DetailDataSiswa(
 @Composable
 private fun BarisDetailData(
     @StringRes labelResID: Int,
-    isiData: String,
+    itemDetail: String,
     modifier: Modifier = Modifier
 ) {
     Row(modifier = modifier) {
         Text(stringResource(labelResID))
         Spacer(modifier = Modifier.weight(1f))
-        Text(text = isiData, fontWeight = FontWeight.Bold)
+        Text(text = itemDetail, fontWeight = FontWeight.Bold)
     }
 }
 
