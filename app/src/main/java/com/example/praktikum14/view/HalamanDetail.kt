@@ -69,7 +69,7 @@ fun DetailSiswaScreen(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_edit),
-                        contentDescription = stringResource(R.string.edit_siswa)
+                        contentDescription = stringResource(R.string.update)
                     )
                 }
             }
