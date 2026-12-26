@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import java.io.IOException
 
 sealed interface StatusUIDetail {
-    data class Success(val satuSiswa: Siswa?) : StatusUIDetail
+    data class Success(val satusiswa: Siswa?) : StatusUIDetail
     object Error : StatusUIDetail
     object Loading : StatusUIDetail
 }
@@ -37,7 +37,7 @@ class DetailViewModel(
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
-                StatusUIDetail.Success(satuSiswa = repositorySiswa.getSatuSiswa(idSiswa))
+                StatusUIDetail.Success(satusiswa = repositorySiswa.getSatuSiswa(idSiswa))
             } catch (e: IOException) {
                 StatusUIDetail.Error
             } catch (e: Exception) {

@@ -50,7 +50,7 @@ fun DetailSiswaScreen(
 ) {
     val coroutineScope = rememberCoroutineScope()
     val statusUIDetail = viewModel.statusUIDetail
-    val siswaTampil = (statusUIDetail as? StatusUIDetail.Success)?.satuSiswa
+    val siswaTampil = (statusUIDetail as? StatusUIDetail.Success)?.satusiswa
 
     Scaffold(
         topBar = {
@@ -111,7 +111,7 @@ private fun BodyDetailDataSiswa(
                 modifier = Modifier.fillMaxWidth()
             )
             is StatusUIDetail.Success -> {
-                val siswa = statusUIDetail.satuSiswa
+                val siswa = statusUIDetail.satusiswa
                 if (siswa == null) {
                     Text(text = stringResource(R.string.data_tidak_ditemukan))
                 } else {
