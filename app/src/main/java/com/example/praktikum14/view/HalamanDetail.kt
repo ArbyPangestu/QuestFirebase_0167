@@ -43,7 +43,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailSiswaScreen(
-    navigateToEditItem: (Long) -> Unit,
+    navigateToEditItem: (Int) -> Unit,
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
@@ -63,7 +63,7 @@ fun DetailSiswaScreen(
         floatingActionButton = {
             if (siswaTampil != null) {
                 FloatingActionButton(
-                    onClick = { navigateToEditItem(siswaTampil.id) },
+                    onClick = { navigateToEditItem(siswaTampil.id.toInt()) },
                     shape = MaterialTheme.shapes.medium,
                     modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
                 ) {
