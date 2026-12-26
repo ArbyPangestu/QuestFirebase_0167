@@ -25,4 +25,5 @@
     <string name="gagal_simpan">Data gagal disimpan</string>
     <string name="gagal_update">Data gagal diubah</string>
     <string name="gagal_hapus">Data gagal dihapus</string>
+    <string name="data_kosong">Belum ada data siswa</string>
 </resources>

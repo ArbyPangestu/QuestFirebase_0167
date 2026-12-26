@@ -93,10 +93,17 @@ fun HomeBody(
     ) {
         when (statusUiSiswa) {
             is StatusUiSiswa.Loading -> LoadingScreen()
-            is StatusUiSiswa.Success -> DaftarSiswa(
-                itemSiswa = statusUiSiswa.siswa,
-                onSiswaClick = { onSiswaClick(it.id.toInt()) }
-            )
+            is StatusUiSiswa.Success -> if (statusUiSiswa.siswa.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.data_kosong),
+                    modifier = Modifier.padding(16.dp)
+                )
+            } else {
+                DaftarSiswa(
+                    itemSiswa = statusUiSiswa.siswa,
+                    onSiswaClick = { onSiswaClick(it.id.toInt()) }
+                )
+            }
             is StatusUiSiswa.Error -> ErrorScreen(
                 retryAction,
                 modifier = modifier.fillMaxSize()
