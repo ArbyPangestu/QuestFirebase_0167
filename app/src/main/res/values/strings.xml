@@ -18,4 +18,7 @@
     <string name="yes">Ya</string>
     <string name="no">Tidak</string>
     <string name="data_tidak_ditemukan">Data siswa tidak ditemukan</string>
+    <string name="nama1">Nama :</string>
+    <string name="alamat1">Alamat :</string>
+    <string name="telpon1">Telpon :</string>
 </resources>
