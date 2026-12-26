@@ -48,12 +48,18 @@ class EditViewModel(
         }
     }
 
-    suspend fun editSatuSiswa() {
-        if (validasiInput(uiStateSiswa.detailSiswa)) {
+    suspend fun editSatuSiswa(): Boolean {
+        if (!validasiInput(uiStateSiswa.detailSiswa)) return false
+        return try {
             repositorySiswa.editSatuSiswa(
                 idSiswa,
                 uiStateSiswa.detailSiswa.toDataSiswa().copy(id = idSiswa)
             )
+            println("Update Sukses: $idSiswa")
+            true
+        } catch (e: Exception) {
+            println("Update Error: ${e.message}")
+            false
         }
     }
 }
